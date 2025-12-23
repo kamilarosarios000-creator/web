@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un regalo para ti, mi amor🎄</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --vino:#7a0c2e;
+    --dorado:#e6c26e;
+    --blanco:#ffffff;
+    --gris:#f4f4f4;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:var(--blanco);
+    overflow-x:hidden;
+}
+
+/* ===== ANIMACIONES ===== */
+.fade{
+    opacity:0;
+    transform:translateY(40px);
+    animation:fadeUp 1.5s forwards;
+}
+@keyframes fadeUp{
+    to{opacity:1;transform:translateY(0);}
+}
+
+/* ===== NIEVE ===== */
+.nieve{
+    position:fixed;
+    top:-10px;
+    font-size:14px;
+    animation:caer linear infinite;
+    opacity:.6;
+    pointer-events:none;
+    z-index:999;
+}
+@keyframes caer{
+    to{transform:translateY(110vh);}
+}
+
+/* ===== SECCIONES ===== */
+section{
+    min-height:100vh;
+    padding:100px 20px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.oscuro{
+    background:linear-gradient(180deg,#2a000f,var(--vino));
+    color:white;
+}
+.blanco{background:white;}
+.regalos{background:var(--gris);}
+.final{
+    background:linear-gradient(135deg,var(--vino),#a1143f,var(--dorado));
+    color:white;
+}
+
+/* ===== TEXTO ===== */
+h1,h2{
+    font-family:'Playfair Display',serif;
+    margin-bottom:25px;
+}
+h1{font-size:52px;color:var(--dorado);}
+h2{font-size:40px;color:var(--vino);}
+.oscuro h2,.final h2{color:var(--dorado);}
+
+p{
+    font-size:20px;
+    max-width:900px;
+    line-height:1.9;
+}
+
+/* ===== BOTONES ===== */
+.boton{
+    margin-top:40px;
+    padding:16px 48px;
+    border-radius:50px;
+    border:none;
+    background:linear-gradient(135deg,var(--vino),#a1143f);
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+    box-shadow:0 8px 20px rgba(0,0,0,.3);
+}
+.boton:hover{transform:scale(1.08);}
+
+/* ===== REGALOS ===== */
+.gift-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:40px;
+    margin-top:60px;
+    max-width:1000px;
+    width:100%;
+}
+
+.gift-box{
+    height:320px;
+    perspective:1400px;
+    animation:fadeUp 1.5s forwards;
+}
+
+.gift-inner{
+    width:100%;
+    height:260px;
+    position:relative;
+    transform-style:preserve-3d;
+    transition:transform .9s;
+    cursor:pointer;
+}
+
+.gift-box.open .gift-inner{
+    transform:rotateY(180deg);
+}
+
+.gift-front,.gift-back{
+    position:absolute;
+    width:100%;
+    height:100%;
+    border-radius:24px;
+    backface-visibility:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:18px;
+}
+
+.gift-front{
+    background:linear-gradient(135deg,#b3002d,#7a0c2e);
+    box-shadow:0 12px 30px rgba(0,0,0,.35);
+}
+.gift-front::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:12px;
+    background:var(--dorado);
+    top:50%;
+    transform:translateY(-50%);
+}
+.gift-front::after{
+    content:"";
+    position:absolute;
+    height:100%;
+    width:12px;
+    background:var(--dorado);
+    left:50%;
+    transform:translateX(-50%);
+}
+
+.gift-back{
+    background:white;
+    transform:rotateY(180deg);
+    flex-direction:column;
+    border:2px solid var(--vino);
+    color:#333;
+}
+
+.gift-back img{
+    width:100%;
+    height:140px;
+    object-fit:cover;
+    border-radius:14px;
+    margin-bottom:12px;
+}
+
+.gift-back h3{
+    font-family:'Playfair Display',serif;
+    color:var(--vino);
+    margin-bottom:6px;
+}
+
+.gift-back p{
+    font-size:15px;
+    line-height:1.6;
+}
+
+/* ===== CONFETI ===== */
+.confeti{
+    position:fixed;
+    width:8px;
+    height:8px;
+    top:-10px;
+    animation:confeti linear forwards;
+    z-index:9999;
+}
+@keyframes confeti{
+    to{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* ===== MODAL SECRETO ===== */
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.6);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+.modal.active{display:flex;}
+
+.modal-box{
+    background:white;
+    padding:35px;
+    border-radius:25px;
+    max-width:350px;
+    text-align:center;
+    animation:pop .6s;
+}
+@keyframes pop{
+    0%{transform:scale(.6);}
+    100%{transform:scale(1);}
+}
+
+.modal-box h3{
+    font-family:'Playfair Display',serif;
+    color:var(--vino);
+    margin-bottom:15px;
+}
+
+.modal-box button{
+    margin:10px;
+    padding:10px 25px;
+    border-radius:30px;
+    border:none;
+    cursor:pointer;
+}
+.si{background:var(--vino);color:white;}
+.no{background:#ccc;}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:600px){
+    h1{font-size:38px;}
+    h2{font-size:30px;}
+    p{font-size:18px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NIEVE -->
+<script>
+for(let i=0;i<50;i++){
+    let n=document.createElement("div");
+    n.className="nieve";
+    n.innerHTML="❄";
+    n.style.left=Math.random()*100+"vw";
+    n.style.animationDuration=4+Math.random()*6+"s";
+    document.body.appendChild(n);
+}
+</script>
+
+<section class="oscuro fade">
+<h1>Feliz Navidad, mi amor</h1>
+<p>Como esta es nuestra primera Navidad juntos, quise hacer algo distinto, algo que naciera desde el corazón y que fuera solo para ti. No es un regalo cualquiera, es un pequeño detalle hecho con cariño, pensado en cada sonrisa tuya y en todo lo bonito que hemos compartido.
+
+Decidí crear esta página web como una forma diferente de decirte cuánto te amo, de recordarte lo especial que eres para mí y lo feliz que me hace compartir momentos a tu lado. Cada parte tiene un pedacito de mis sentimientos y de todo lo que significas en mi vida.
+
+Más abajo encontrarás tus regalos, mi vida, preparados con amor y dedicación. Tómate tu tiempo, sigue bajando con calma y disfruta cada detalle, porque todo esto está hecho solo para ti.</p>
+<button class="boton" onclick="document.getElementById('regalos').scrollIntoView({behavior:'smooth'})">Ver regalos 🎁</button>
+</section>
+
+<section class="regalos fade" id="regalos">
+<h2>Regalos para Jean</h2>
+<p>Tal vez estos regalos no sean algo grande ni costoso, ni tengan un valor material enorme, pero llevan algo mucho más importante dentro. Como dicen por ahí, la intención es lo que cuenta, y en cada uno de estos detalles va todo mi amor, mi tiempo y mis ganas de verte sonreír.
+
+Cada regalo está pensado con el corazón, con cariño sincero y con el deseo de hacerte sentir especial, amado y querido. Porque al final, lo más valioso no es cuánto cuesta un regalo, sino el amor con el que se entrega, y en estos pequeños detalles va todo lo que siento por ti.</p>
+
+<div class="gift-grid">
+
+<!-- 5 NORMALES -->
+<div class="gift-box normal">
+<div class="gift-inner">
+<div class="gift-front"></div>
+<div class="gift-back">
+<img src="C:\Users\Kamil\Desktop\Tu regalo de navidad\descarga (4).jpeg">
+<h3> Regalo ·1 </h3>
+<p> Para que invites a los muchachos a jugar</p>
+</div>
+</div>
+</div>
+
+<div class="gift-box normal">
+<div class="gift-inner">
+<div class="gift-front"></div>
+<div class="gift-back">
+<img src="C:\Users\Kamil\Desktop\Tu regalo de navidad\Hat bouquet🤎.jpeg">
+<h3>Regalo ·2 </h3>
+<p> Espero vertela puesta algun dia.</p>
+</div>
+</div>
+</div>
+
+<div class="gift-box normal">
+<div class="gift-inner">
+<div class="gift-front"></div>
+<div class="gift-back">
+<img src="C:\Users\Kamil\Desktop\Tu regalo de navidad\auto.jpeg">
+<h3>Regalo ·3 </h3>
+<p> Un auto nuevo, donde vamos a repetir lo de esa noche...</p>
+</div>
+</div>
+</div>
+
+<div class="gift-box normal">
+<div class="gift-inner">
+<div class="gift-front"></div>
+<div class="gift-back">
+<img src="C:\Users\Kamil\Desktop\Tu regalo de navidad\descarga (6).jpeg">
+<h3>Regalo ·4</h3>
+<p> Para que quemes toda tu ropa y solo uses esto.</p>
+</div>
+</div>
+</div>
+
+<div class="gift-box normal">
+<div class="gift-inner">
+<div class="gift-front"></div>
+<div class="gift-back">
+<img src="C:\Users\Kamil\Desktop\Tu regalo de navidad\descarga (5).jpeg">
+<h3>Regalo ·5</h3>
+<p> Una fotito del progreso de nuestra pequeña princesa.</p>
+</div>
+</div>
+</div>
+
+<!-- 2 SECRETOS -->
+<div class="gift-box secreto" data-secret="1">
+<div class="gift-inner">
+<div class="gift-front"></div>
+<div class="gift-back">
+<img src="C:\Users\Kamil\Desktop\Tu regalo de navidad\descarga (7).jpeg">
+<h3> regalo ·6</h3>
+<p> Para que tu mismo me lo pongas y... me lo quites</p>
+</div>
+</div>
+</div>
+
+<div class="gift-box secreto" data-secret="2">
+<div class="gift-inner">
+<div class="gift-front"></div>
+<div class="gift-back">
+<img src="C:\Users\Kamil\Desktop\Tu regalo de navidad\descarga (8).jpeg">
+<h3>Regalo ·7</h3>
+<p> o usted prefiere el color negro?</p>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="final fade">
+<h2> Llegaste al final</h2>
+<p>
+Ya llegaste al final de la página, y solo espero que cada uno de estos regalos te haya gustado tanto como a mí me gustó prepararlos para ti, mi amor. Cada detalle fue pensado con cariño, con calma y con el deseo de hacerte sentir lo especial que eres en mi vida.
+
+Gracias por estar conmigo en estas Navidades, por acompañarme, por compartir tu tiempo y tu amor. Haces que mis festividades favoritas sean aún más bonitas y significativas, porque tú estás en ellas. Tenerte a mi lado convierte cada momento en algo más especial, y eso es el mejor regalo que podría recibir.
+</p>
+</section>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+<div class="modal-box">
+<h3>¿Estás seguro de abrir este regalo? hay una sorpresita inesperada</h3>
+<button class="si" onclick="abrirSecreto()">Sí</button>
+<button class="no" onclick="cerrarModal()">No</button>
+</div>
+</div>
+
+<script>
+let secretoActual=null;
+
+function lanzarConfeti(){
+    for(let i=0;i<50;i++){
+        let c=document.createElement("div");
+        c.className="confeti";
+        c.style.left=Math.random()*100+"vw";
+        c.style.background=["#7a0c2e","#e6c26e","#ffb3c6"][Math.floor(Math.random()*3)];
+        c.style.animationDuration=2+Math.random()*3+"s";
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),5000);
+    }
+}
+
+document.querySelectorAll('.gift-box.normal').forEach(box=>{
+    box.addEventListener('click',()=>{
+        box.classList.toggle("open");
+        if(box.classList.contains("open")) lanzarConfeti();
+    });
+});
+
+document.querySelectorAll('.gift-box.secreto').forEach(box=>{
+    box.addEventListener('click',()=>{
+        secretoActual=box;
+        document.getElementById("modal").classList.add("active");
+    });
+});
+
+function abrirSecreto(){
+    secretoActual.classList.toggle("open");
+    lanzarConfeti();
+    cerrarModal();
+}
+
+function cerrarModal(){
+    document.getElementById("modal").classList.remove("active");
+}
+</script>
+
+</body>
+</html>
+
